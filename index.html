@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dead Weight — E-Waste Crisis in India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #0a0a08;
+  --off-white: #f0ede6;
+  --acid: #c8f135;
+  --ember: #e84c1e;
+  --muted: #4a4a42;
+  --border: rgba(240,237,230,0.12);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--off-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  background: rgba(10,10,8,0.7);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px; letter-spacing: .06em;
+  color: var(--acid);
+}
+.nav-links { display: flex; gap: 36px; }
+.nav-links a {
+  font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--off-white); text-decoration: none; opacity: 0.6;
+  transition: opacity .2s;
+}
+.nav-links a:hover { opacity: 1; }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(200,241,53,0.05) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 40% at 20% 80%, rgba(232,76,30,0.08) 0%, transparent 60%);
+}
+
+/* circuit grid */
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    linear-gradient(var(--off-white) 1px, transparent 1px),
+    linear-gradient(90deg, var(--off-white) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--acid);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp .8s .2s forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(80px, 14vw, 180px);
+  line-height: .9;
+  letter-spacing: .01em;
+  color: var(--off-white);
+  max-width: 900px;
+  opacity: 0;
+  animation: fadeUp .9s .4s forwards;
+}
+.hero-title .accent { color: var(--acid); }
+
+.hero-sub {
+  margin-top: 40px;
+  font-size: 17px; font-weight: 300; line-height: 1.7;
+  color: rgba(240,237,230,0.6);
+  max-width: 520px;
+  opacity: 0;
+  animation: fadeUp .9s .6s forwards;
+}
+
+.hero-cta {
+  margin-top: 48px; display: flex; gap: 16px; align-items: center;
+  opacity: 0; animation: fadeUp .9s .8s forwards;
+}
+.btn-primary {
+  background: var(--acid); color: var(--black);
+  font-family: var(--font-body); font-weight: 500; font-size: 13px;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: 14px 32px; text-decoration: none; display: inline-block;
+  transition: background .2s, transform .15s;
+}
+.btn-primary:hover { background: #d4ff4a; transform: translateY(-1px); }
+.btn-ghost {
+  font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--off-white); text-decoration: none;
+  border-bottom: 1px solid rgba(240,237,230,0.3);
+  padding-bottom: 2px;
+  transition: border-color .2s, color .2s;
+}
+.btn-ghost:hover { color: var(--acid); border-color: var(--acid); }
+
+.hero-ticker {
+  position: absolute; right: 48px; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl; text-orientation: mixed;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em;
+  color: rgba(240,237,230,0.2); text-transform: uppercase;
+  opacity: 0; animation: fadeIn 1s 1s forwards;
+}
+
+/* ─── SECTION BASE ─── */
+section { padding: 120px 48px; }
+.section-tag {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--acid);
+  margin-bottom: 16px;
+}
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: .95; letter-spacing: .02em;
+  color: var(--off-white);
+  margin-bottom: 60px;
+}
+
+/* ─── STATS ─── */
+#stats { border-top: 1px solid var(--border); }
+
+.stats-intro {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+  margin-bottom: 100px;
+}
+.stats-body {
+  font-size: 17px; font-weight: 300; line-height: 1.8;
+  color: rgba(240,237,230,0.65); padding-top: 20px;
+}
+.stats-body strong { color: var(--off-white); font-weight: 400; }
+
+/* Big numbers */
+.stat-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border);
+}
+.stat-cell {
+  background: var(--black);
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background .3s;
+}
+.stat-cell::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--acid);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.stat-cell:hover { background: #0f0f0d; }
+.stat-cell:hover::before { opacity: 0.04; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 72px; line-height: 1;
+  color: var(--acid);
+  display: block;
+}
+.stat-unit { font-size: 28px; }
+.stat-label {
+  margin-top: 12px;
+  font-size: 13px; font-weight: 300;
+  color: rgba(240,237,230,0.5);
+  line-height: 1.5;
+}
+
+/* Awareness bars */
+.awareness-section { margin-top: 100px; }
+.aw-heading {
+  font-family: var(--font-display); font-size: 36px;
+  letter-spacing: .03em; margin-bottom: 40px;
+}
+.aw-rows { display: flex; flex-direction: column; gap: 0; }
+.aw-item {
+  display: grid; grid-template-columns: 280px 1fr 60px;
+  align-items: center; gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.aw-item:first-child { border-top: 1px solid var(--border); }
+.aw-name { font-size: 13px; font-weight: 400; color: rgba(240,237,230,0.7); }
+.aw-track {
+  height: 4px; background: rgba(240,237,230,0.08);
+  position: relative; overflow: hidden;
+}
+.aw-fill {
+  position: absolute; left: 0; top: 0; height: 100%;
+  background: var(--acid);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1.2s cubic-bezier(.16,1,.3,1);
+}
+.aw-pct {
+  font-family: var(--font-mono); font-size: 13px;
+  color: var(--off-white); text-align: right;
+}
+.aw-item.danger .aw-fill { background: var(--ember); }
+.aw-item.danger .aw-pct { color: var(--ember); }
+
+/* ─── MISSION ─── */
+#mission { border-top: 1px solid var(--border); }
+
+.mission-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+}
+.mission-left {}
+.mission-lead {
+  font-size: 22px; font-weight: 300; line-height: 1.6;
+  color: rgba(240,237,230,0.8);
+  margin-bottom: 40px;
+}
+.mission-body {
+  font-size: 15px; font-weight: 300; line-height: 1.9;
+  color: rgba(240,237,230,0.5);
+}
+.mission-body p { margin-bottom: 20px; }
+.mission-body strong { color: var(--off-white); font-weight: 400; }
+
+.mission-right { padding-top: 8px; }
+.impact-cards { display: flex; flex-direction: column; gap: 1px; }
+.impact-card {
+  background: rgba(240,237,230,0.03);
+  border: 1px solid var(--border);
+  padding: 32px 36px;
+  position: relative;
+  transition: background .3s;
+}
+.impact-card:hover { background: rgba(200,241,53,0.04); }
+.impact-card-num {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em;
+  color: var(--acid); margin-bottom: 12px;
+}
+.impact-card-title {
+  font-size: 16px; font-weight: 500; margin-bottom: 8px;
+}
+.impact-card-body {
+  font-size: 13px; font-weight: 300; line-height: 1.7;
+  color: rgba(240,237,230,0.5);
+}
+
+/* ─── CONTACT ─── */
+#contact { border-top: 1px solid var(--border); }
+
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 100px; align-items: start;
+}
+.contact-left {}
+.contact-intro {
+  font-size: 17px; font-weight: 300; line-height: 1.8;
+  color: rgba(240,237,230,0.6); max-width: 400px;
+  margin-bottom: 48px;
+}
+.contact-detail {
+  display: flex; flex-direction: column; gap: 24px;
+}
+.contact-item { display: flex; flex-direction: column; gap: 4px; }
+.contact-item-label {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em;
+  text-transform: uppercase; color: rgba(240,237,230,0.3);
+}
+.contact-item-val {
+  font-size: 14px; color: var(--off-white);
+}
+
+/* Form */
+.form-field { margin-bottom: 28px; }
+.form-field label {
+  display: block; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+  color: rgba(240,237,230,0.4); margin-bottom: 10px;
+}
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%; background: rgba(240,237,230,0.04);
+  border: 1px solid var(--border);
+  color: var(--off-white);
+  font-family: var(--font-body); font-size: 15px; font-weight: 300;
+  padding: 14px 18px;
+  outline: none;
+  transition: border-color .2s, background .2s;
+  appearance: none;
+}
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  border-color: var(--acid);
+  background: rgba(200,241,53,0.04);
+}
+.form-field textarea { min-height: 130px; resize: vertical; }
+.form-field select option { background: #1a1a14; color: var(--off-white); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.btn-submit {
+  width: 100%;
+  background: transparent; border: 1px solid var(--acid);
+  color: var(--acid);
+  font-family: var(--font-body); font-weight: 500; font-size: 13px;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 16px;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .15s;
+}
+.btn-submit:hover { background: var(--acid); color: var(--black); transform: translateY(-1px); }
+
+.form-note {
+  margin-top: 14px; font-size: 11px;
+  color: rgba(240,237,230,0.25); text-align: center;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 20px;
+}
+.footer-copy {
+  font-size: 12px; color: rgba(240,237,230,0.25);
+  font-weight: 300;
+}
+.footer-tag {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em;
+  color: rgba(240,237,230,0.2);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+/* scroll reveal */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+.reveal-d3 { transition-delay: .3s; }
+.reveal-d4 { transition-delay: .4s; }
+
+/* ─── AUTH MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(10,10,8,0.88);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: #111110;
+  border: 1px solid var(--border);
+  width: 100%; max-width: 440px;
+  padding: 48px;
+  position: relative;
+  transform: translateY(20px);
+  transition: transform .35s cubic-bezier(.16,1,.3,1);
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+
+.modal-close {
+  position: absolute; top: 20px; right: 20px;
+  background: none; border: none; cursor: pointer;
+  color: rgba(240,237,230,0.4); font-size: 22px; line-height: 1;
+  transition: color .2s;
+}
+.modal-close:hover { color: var(--off-white); }
+
+.modal-tag {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--acid); margin-bottom: 10px;
+}
+.modal-title {
+  font-family: var(--font-display); font-size: 42px; letter-spacing: .02em;
+  line-height: 1; color: var(--off-white); margin-bottom: 32px;
+}
+
+/* Tab switcher */
+.auth-tabs {
+  display: flex; gap: 0; margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+.auth-tab {
+  font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(240,237,230,0.35); padding: 0 0 12px;
+  margin-right: 28px; cursor: pointer; border: none; background: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: color .2s, border-color .2s;
+}
+.auth-tab.active { color: var(--acid); border-bottom-color: var(--acid); }
+
+/* Auth forms */
+.auth-panel { display: none; }
+.auth-panel.active { display: block; }
+
+.auth-field { margin-bottom: 20px; }
+.auth-field label {
+  display: block; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+  color: rgba(240,237,230,0.4); margin-bottom: 8px;
+}
+.auth-field input {
+  width: 100%; background: rgba(240,237,230,0.04);
+  border: 1px solid var(--border);
+  color: var(--off-white);
+  font-family: var(--font-body); font-size: 15px; font-weight: 300;
+  padding: 12px 16px; outline: none;
+  transition: border-color .2s, background .2s;
+}
+.auth-field input:focus {
+  border-color: var(--acid);
+  background: rgba(200,241,53,0.04);
+}
+
+.auth-row { display: flex; gap: 14px; }
+.auth-row .auth-field { flex: 1; }
+
+.btn-auth {
+  width: 100%; margin-top: 8px;
+  background: var(--acid); color: var(--black);
+  font-family: var(--font-body); font-weight: 500; font-size: 13px;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 14px; border: none; cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.btn-auth:hover { background: #d4ff4a; transform: translateY(-1px); }
+.btn-auth:active { transform: translateY(0); }
+
+.auth-footer-note {
+  margin-top: 18px; text-align: center;
+  font-size: 12px; color: rgba(240,237,230,0.25);
+}
+.auth-footer-note span { color: var(--acid); cursor: pointer; }
+.auth-footer-note span:hover { text-decoration: underline; }
+
+.auth-error {
+  font-size: 12px; color: var(--ember);
+  margin-top: -10px; margin-bottom: 14px;
+  display: none;
+}
+.auth-error.show { display: block; }
+
+/* Nav auth controls */
+.nav-auth { display: flex; align-items: center; gap: 12px; }
+
+.btn-nav-signin {
+  font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  background: none; border: 1px solid var(--border);
+  color: rgba(240,237,230,0.7); padding: 8px 18px; cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.btn-nav-signin:hover { border-color: var(--acid); color: var(--acid); }
+
+.nav-user {
+  display: none; align-items: center; gap: 12px;
+}
+.nav-user.show { display: flex; }
+
+.nav-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--acid); color: var(--black);
+  font-weight: 500; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: .04em;
+}
+.nav-username {
+  font-size: 12px; color: rgba(240,237,230,0.6);
+  max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.btn-nav-signout {
+  font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  background: none; border: none; color: rgba(240,237,230,0.3); cursor: pointer;
+  transition: color .2s; padding: 0;
+}
+.btn-nav-signout:hover { color: var(--ember); }
+
+/* Toast notification */
+.toast {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #1a1a14; border: 1px solid var(--border);
+  font-size: 13px; color: var(--off-white);
+  padding: 12px 24px; z-index: 300;
+  opacity: 0; transition: opacity .3s, transform .3s;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { border-color: var(--acid); color: var(--acid); }
+.toast.error { border-color: var(--ember); color: var(--ember); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 18px 24px; }
+  .nav-links { gap: 20px; }
+  section { padding: 80px 24px; }
+  #hero { padding: 0 24px 60px; }
+  .stats-intro, .mission-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .aw-item { grid-template-columns: 1fr 1fr 48px; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-ticker { display: none; }
+}
+@media (max-width: 600px) {
+  nav { padding: 14px 20px; }
+  .nav-links { gap: 14px; }
+  .stat-grid { grid-template-columns: 1fr; }
+  .aw-item { grid-template-columns: 1fr 60px; }
+  .aw-track { display: none; }
+  .modal { padding: 32px 24px; }
+  .auth-row { flex-direction: column; gap: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dead Weight</div>
+  <div class="nav-links">
+    <a href="#stats">Data</a>
+    <a href="#mission">Mission</a>
+    <a href="#contact">Act</a>
+  </div>
+  <div class="nav-auth">
+    <button class="btn-nav-signin" id="openAuthBtn" onclick="openAuth('signin')">Sign In</button>
+    <div class="nav-user" id="navUser">
+      <div class="nav-avatar" id="navAvatar">?</div>
+      <span class="nav-username" id="navUsername"></span>
+      <button class="btn-nav-signout" onclick="signOut()">Sign out</button>
+    </div>
+  </div>
+</nav>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuth()">&#x2715;</button>
+    <div class="modal-tag">/ Account</div>
+    <div class="modal-title" id="modalTitle">Welcome Back</div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabSignin" onclick="switchTab('signin')">Sign In</button>
+      <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Create Account</button>
+    </div>
+
+    <!-- SIGN IN -->
+    <div class="auth-panel active" id="panelSignin">
+      <div class="auth-field">
+        <label>Email address</label>
+        <input type="email" id="siEmail" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <input type="password" id="siPassword" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" autocomplete="current-password">
+      </div>
+      <div class="auth-error" id="siError">Invalid email or password. Please try again.</div>
+      <button class="btn-auth" onclick="handleSignIn()">Sign In</button>
+      <p class="auth-footer-note">No account yet? <span onclick="switchTab('signup')">Create one free</span></p>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="auth-panel" id="panelSignup">
+      <div class="auth-row">
+        <div class="auth-field">
+          <label>First name</label>
+          <input type="text" id="suFirst" placeholder="Aarav" autocomplete="given-name">
+        </div>
+        <div class="auth-field">
+          <label>Last name</label>
+          <input type="text" id="suLast" placeholder="Sharma" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label>Email address</label>
+        <input type="email" id="suEmail" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <input type="password" id="suPassword" placeholder="Min. 6 characters" autocomplete="new-password">
+      </div>
+      <div class="auth-field">
+        <label>Confirm password</label>
+        <input type="password" id="suConfirm" placeholder="Repeat password" autocomplete="new-password">
+      </div>
+      <div class="auth-error" id="suError">Passwords do not match.</div>
+      <button class="btn-auth" onclick="handleSignUp()">Create Account</button>
+      <p class="auth-footer-note">Already have an account? <span onclick="switchTab('signin')">Sign in</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-ticker">Delhi NCR E-Waste Crisis 2019 · 200 Households Surveyed ·</div>
+
+  <p class="hero-eyebrow">India's Electronic Waste Crisis / Delhi NCR</p>
+  <h1 class="hero-title">
+    50 Mt<br>
+    <span class="accent">Discarded</span><br>
+    Every Year
+  </h1>
+  <p class="hero-sub">
+    India generates approximately 50 million tonnes of e-waste annually. Only 12.5% is properly recycled. The rest poisons our soil, water, and air — invisibly, relentlessly.
+  </p>
+  <div class="hero-cta">
+    <a href="#stats" class="btn-primary">See the data</a>
+    <a href="#contact" class="btn-ghost">Join the mission</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <p class="section-tag reveal">/ Data & Statistics</p>
+
+  <div class="stats-intro">
+    <h2 class="section-heading reveal reveal-d1">The Numbers<br>Don't Lie</h2>
+    <div class="stats-body reveal reveal-d2">
+      <p>A 2019 study surveyed <strong>200 households</strong> across the Delhi National Capital Region — covering Noida, South Delhi, East Delhi, West Delhi, North Delhi, and Gurgaon — to understand e-waste generation patterns and awareness levels.</p>
+      <br>
+      <p>The findings revealed a <strong>critical gap</strong> between the scale of the problem and public awareness of its consequences. Electronic devices are being discarded faster than they can be safely managed, releasing toxic heavy metals including lead, cadmium, and copper into the environment.</p>
+    </div>
+  </div>
+
+  <!-- KPI cards -->
+  <div class="stat-grid">
+    <div class="stat-cell reveal reveal-d1">
+      <span class="stat-number">65<span class="stat-unit">%</span></span>
+      <p class="stat-label">of residents unaware e-waste even exists as a distinct waste category</p>
+    </div>
+    <div class="stat-cell reveal reveal-d2">
+      <span class="stat-number">88<span class="stat-unit">%</span></span>
+      <p class="stat-label">unaware of India's E-Waste Management Rules 2016</p>
+    </div>
+    <div class="stat-cell reveal reveal-d3">
+      <span class="stat-number">12.5<span class="stat-unit">%</span></span>
+      <p class="stat-label">of India's annual e-waste is formally processed and recycled</p>
+    </div>
+    <div class="stat-cell reveal reveal-d4">
+      <span class="stat-number">50<span class="stat-unit">Mt</span></span>
+      <p class="stat-label">of e-waste generated in India each year and growing</p>
+    </div>
+  </div>
+
+  <!-- Awareness bars -->
+  <div class="awareness-section">
+    <h3 class="aw-heading reveal">Public Awareness Breakdown</h3>
+    <div class="aw-rows">
+
+      <div class="aw-item reveal" data-pct="35">
+        <span class="aw-name">Know what e-waste is</span>
+        <div class="aw-track"><div class="aw-fill" style="--pct:0.35"></div></div>
+        <span class="aw-pct">35%</span>
+      </div>
+      <div class="aw-item reveal" data-pct="35">
+        <span class="aw-name">Aware of environmental hazards</span>
+        <div class="aw-track"><div class="aw-fill" style="--pct:0.35"></div></div>
+        <span class="aw-pct">35%</span>
+      </div>
+      <div class="aw-item reveal" data-pct="25">
+        <span class="aw-name">Have used exchange/recycling schemes</span>
+        <div class="aw-track"><div class="aw-fill" style="--pct:0.25"></div></div>
+        <span class="aw-pct">25%</span>
+      </div>
+      <div class="aw-item reveal" data-pct="20">
+        <span class="aw-name">Know location of e-waste bins</span>
+        <div class="aw-track"><div class="aw-fill" style="--pct:0.20"></div></div>
+        <span class="aw-pct">20%</span>
+      </div>
+      <div class="aw-item danger reveal" data-pct="12">
+        <span class="aw-name">Know government disposal rules</span>
+        <div class="aw-track"><div class="aw-fill" style="--pct:0.12"></div></div>
+        <span class="aw-pct">12%</span>
+      </div>
+      <div class="aw-item danger reveal" data-pct="10">
+        <span class="aw-name">Have used an e-waste disposal bin</span>
+        <div class="aw-track"><div class="aw-fill" style="--pct:0.10"></div></div>
+        <span class="aw-pct">10%</span>
+      </div>
+      <div class="aw-item danger reveal" data-pct="8">
+        <span class="aw-name">Aware of toll-free collection service</span>
+        <div class="aw-track"><div class="aw-fill" style="--pct:0.08"></div></div>
+        <span class="aw-pct">8%</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+  <p class="section-tag reveal">/ About & Mission</p>
+
+  <div class="mission-grid">
+    <div class="mission-left">
+      <h2 class="section-heading reveal">Why<br>This<br>Matters</h2>
+      <p class="mission-lead reveal">Electronic waste is not just pollution — it is a public health emergency that disproportionately harms low-income communities.</p>
+      <div class="mission-body reveal">
+        <p>When e-waste is burned or dissolved in acid baths to recover precious metals, it releases <strong>dioxins, flame retardants, and heavy metals</strong> directly into the air, soil, and groundwater. These toxins accumulate in the food chain and cause long-term neurological and developmental damage.</p>
+        <p>The Delhi NCR region, home to millions, produces a significant share of India's e-waste yet has almost no formal collection infrastructure that residents can access or even locate.</p>
+        <p>Our mission is to close the awareness gap through <strong>research, advocacy, and community programmes</strong> — translating data into action, and action into policy change.</p>
+      </div>
+    </div>
+    <div class="mission-right">
+      <div class="impact-cards">
+        <div class="impact-card reveal">
+          <div class="impact-card-num">01 — Soil Contamination</div>
+          <div class="impact-card-title">Hazardous metals leach into ground</div>
+          <p class="impact-card-body">Scrapping operations release cadmium, lead, and mercury directly into soil, contaminating agriculture and drinking water sources for surrounding communities.</p>
+        </div>
+        <div class="impact-card reveal reveal-d1">
+          <div class="impact-card-num">02 — Air Pollution</div>
+          <div class="impact-card-title">Burning creates toxic emissions</div>
+          <p class="impact-card-body">Outdoor burning of circuit boards and cables to extract copper releases dioxins and furans — some of the most potent carcinogens known — into the local atmosphere.</p>
+        </div>
+        <div class="impact-card reveal reveal-d2">
+          <div class="impact-card-num">03 — Water Systems</div>
+          <div class="impact-card-title">Surface & groundwater compromised</div>
+          <p class="impact-card-body">Acid bath processes for metal recovery generate highly acidic, metal-laden effluent that infiltrates drainage systems and ultimately reaches rivers and aquifers.</p>
+        </div>
+        <div class="impact-card reveal reveal-d3">
+          <div class="impact-card-num">04 — Urban Mining Potential</div>
+          <div class="impact-card-title">Gold, copper & silver recoverable</div>
+          <p class="impact-card-body">Systematic urban mining of Delhi's e-waste stream could recover significant quantities of gold, silver, copper, and palladium — creating economic value while reducing environmental harm.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-tag reveal">/ Get Involved</p>
+
+  <div class="contact-grid">
+    <div class="contact-left">
+      <h2 class="section-heading reveal">Take<br>Action<br>Now</h2>
+      <p class="contact-intro reveal">Whether you're a researcher, policymaker, NGO worker, or concerned citizen — there is a role for you in solving this crisis.</p>
+      <div class="contact-detail reveal">
+        <div class="contact-item">
+          <span class="contact-item-label">Research Lead</span>
+          <span class="contact-item-val">Shadma Parveen, UESTC</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Email</span>
+          <span class="contact-item-val">yourshadma@yahoo.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Focus Region</span>
+          <span class="contact-item-val">Delhi NCR, India</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Study Source</span>
+          <span class="contact-item-val">IEEE Xplore, 2019 — 978-1-7281-4242-5</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right reveal">
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-field">
+            <label>First name</label>
+            <input type="text" placeholder="Aarav" required>
+          </div>
+          <div class="form-field">
+            <label>Last name</label>
+            <input type="text" placeholder="Sharma">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Email address</label>
+          <input type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-field">
+          <label>I want to</label>
+          <select>
+            <option value="">Select your interest</option>
+            <option>Volunteer for awareness programmes</option>
+            <option>Collaborate on research</option>
+            <option>Report an informal disposal site</option>
+            <option>Partner as an organization</option>
+            <option>Learn about responsible disposal</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Message</label>
+          <textarea placeholder="Tell us how you'd like to contribute or what you need…"></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="submit-btn">Send Message</button>
+        <p class="form-note">Your information is never shared with third parties.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-copy">© 2024 Dead Weight — E-Waste Awareness Initiative. Based on peer-reviewed research, IEEE 2019.</p>
+  <p class="footer-tag">[ Delhi NCR · Noida · Gurgaon ]</p>
+</footer>
+
+<script>
+/* ─── AUTH STATE ─── */
+// Simple in-memory user store (localStorage for persistence)
+const STORE_KEY = 'dw_users';
+const SESSION_KEY = 'dw_session';
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
+}
+function saveUsers(u) { localStorage.setItem(STORE_KEY, JSON.stringify(u)); }
+function getSession() {
+  try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; }
+}
+function saveSession(s) {
+  if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+  else localStorage.removeItem(SESSION_KEY);
+}
+
+/* ─── MODAL CONTROLS ─── */
+function openAuth(tab) {
+  switchTab(tab || 'signin');
+  document.getElementById('authModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeAuth() {
+  document.getElementById('authModal').classList.remove('open');
+  document.body.style.overflow = '';
+  clearErrors();
+}
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('authModal')) closeAuth();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
+
+function switchTab(tab) {
+  const isSignin = tab === 'signin';
+  document.getElementById('tabSignin').classList.toggle('active', isSignin);
+  document.getElementById('tabSignup').classList.toggle('active', !isSignin);
+  document.getElementById('panelSignin').classList.toggle('active', isSignin);
+  document.getElementById('panelSignup').classList.toggle('active', !isSignin);
+  document.getElementById('modalTitle').textContent = isSignin ? 'Welcome Back' : 'Join Us';
+  clearErrors();
+}
+
+function clearErrors() {
+  document.getElementById('siError').classList.remove('show');
+  document.getElementById('suError').classList.remove('show');
+}
+
+/* ─── SIGN IN ─── */
+function handleSignIn() {
+  const email = document.getElementById('siEmail').value.trim().toLowerCase();
+  const password = document.getElementById('siPassword').value;
+  const err = document.getElementById('siError');
+
+  if (!email || !password) { err.textContent = 'Please fill in all fields.'; err.classList.add('show'); return; }
+
+  const users = getUsers();
+  if (!users[email] || users[email].password !== btoa(password)) {
+    err.textContent = 'Invalid email or password. Please try again.';
+    err.classList.add('show'); return;
+  }
+
+  const user = users[email];
+  saveSession({ email, name: user.name, initials: user.initials });
+  closeAuth();
+  updateNavUser({ email, name: user.name, initials: user.initials });
+  showToast('Welcome back, ' + user.name.split(' ')[0] + '!', 'success');
+}
+
+/* ─── SIGN UP ─── */
+function handleSignUp() {
+  const first = document.getElementById('suFirst').value.trim();
+  const last  = document.getElementById('suLast').value.trim();
+  const email = document.getElementById('suEmail').value.trim().toLowerCase();
+  const pass  = document.getElementById('suPassword').value;
+  const conf  = document.getElementById('suConfirm').value;
+  const err   = document.getElementById('suError');
+
+  if (!first || !email || !pass) { err.textContent = 'Please fill in all required fields.'; err.classList.add('show'); return; }
+  if (pass.length < 6) { err.textContent = 'Password must be at least 6 characters.'; err.classList.add('show'); return; }
+  if (pass !== conf)   { err.textContent = 'Passwords do not match.'; err.classList.add('show'); return; }
+
+  const users = getUsers();
+  if (users[email]) { err.textContent = 'An account with this email already exists.'; err.classList.add('show'); return; }
+
+  const name = (first + (last ? ' ' + last : '')).trim();
+  const initials = (first[0] + (last ? last[0] : '')).toUpperCase();
+  users[email] = { name, initials, password: btoa(pass) };
+  saveUsers(users);
+  saveSession({ email, name, initials });
+  closeAuth();
+  updateNavUser({ email, name, initials });
+  showToast('Account created! Welcome, ' + first + '.', 'success');
+}
+
+/* ─── SIGN OUT ─── */
+function signOut() {
+  const session = getSession();
+  const firstName = session ? session.name.split(' ')[0] : '';
+  saveSession(null);
+  document.getElementById('navUser').classList.remove('show');
+  document.getElementById('openAuthBtn').style.display = '';
+  showToast('Signed out. See you soon' + (firstName ? ', ' + firstName : '') + '.', '');
+}
+
+/* ─── NAV STATE ─── */
+function updateNavUser(user) {
+  document.getElementById('navAvatar').textContent = user.initials;
+  document.getElementById('navUsername').textContent = user.name;
+  document.getElementById('navUser').classList.add('show');
+  document.getElementById('openAuthBtn').style.display = 'none';
+}
+
+// Restore session on load
+window.addEventListener('DOMContentLoaded', () => {
+  const s = getSession();
+  if (s) updateNavUser(s);
+});
+
+/* ─── TOAST ─── */
+let toastTimer;
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (type ? ' ' + type : '');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ─── SCROLL REVEAL ─── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      const fill = entry.target.querySelector('.aw-fill');
+      if (fill) {
+        const pct = parseFloat(fill.style.getPropertyValue('--pct') || 0);
+        setTimeout(() => { fill.style.transform = `scaleX(${pct})`; }, 100);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+window.addEventListener('load', () => {
+  document.querySelectorAll('.aw-fill').forEach(fill => {
+    const pct = parseFloat(fill.style.getPropertyValue('--pct') || 0);
+    const item = fill.closest('.aw-item');
+    if (item && item.classList.contains('visible')) {
+      fill.style.transform = `scaleX(${pct})`;
+    }
+  });
+});
+
+/* ─── CONTACT FORM ─── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = 'var(--acid)';
+    btn.style.color = 'var(--black)';
+    btn.style.borderColor = 'var(--acid)';
+    e.target.reset();
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+      btn.disabled = false;
+    }, 3000);
+  }, 1200);
+}
+</script>
+</body>
+</html>
